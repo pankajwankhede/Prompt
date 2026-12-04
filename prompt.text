@@ -1,0 +1,241 @@
+# Safari JavaScript Compatibility – Root Cause Analysis and Fix
+
+Act as a Senior JavaScript Engineer and Solution Architect specializing in Safari WebKit, iOS browser compatibility, JSP, Spring Boot and enterprise web applications.
+
+## 1. Problem Statement
+
+Our application is continuously refreshing when accessed through Safari on an iPhone.
+
+Current observations:
+
+- The issue occurs in both Safari Normal Browsing and Private Browsing.
+- Chrome and other browsers are working correctly.
+- Backend APIs, SSO authentication, session management and server-side functionality have already been validated.
+- The issue has been isolated to the JavaScript side.
+- WalkMe integration is suspected but has not been confirmed as the root cause.
+
+## 2. Disable WalkMe Integration
+
+First, analyze the entire codebase and identify all WalkMe-related integrations.
+
+Search for:
+
+- `walkme`
+- `_walkme`
+- `walkme.src`
+- `cdn.walkme.com`
+- `walkme_HTTPS.js`
+- WalkMe initialization functions
+- WalkMe event listeners and callbacks
+- WalkMe-related configuration properties
+- Dynamically injected WalkMe scripts
+- Tag Manager integrations
+
+Inspect all JSP files, common headers, footers, layouts, JavaScript files and environment-specific configurations.
+
+Implement the following:
+
+- Introduce a configurable feature flag: `walkme.enabled`.
+- Set `walkme.enabled=false` in DEV1 for troubleshooting.
+- Preserve the existing behavior in other environments.
+- Prevent WalkMe JavaScript from loading when the feature flag is disabled.
+- Prevent WalkMe initialization functions, callbacks and event listeners from executing.
+- Ensure no JavaScript exceptions occur when WalkMe is unavailable.
+- Ensure the application does not attempt to download WalkMe scripts when disabled.
+- Preserve the existing WalkMe code so it can be re-enabled without additional code changes.
+- Do not permanently remove WalkMe integration.
+- Do not impact existing application functionality.
+
+## 3. Investigate Safari-Specific JavaScript Issues
+
+Analyze the entire JavaScript codebase, including JSP-embedded scripts, custom JavaScript files, jQuery and third-party libraries.
+
+Investigate the following areas:
+
+### Page Reload and Navigation
+
+- `window.location.reload()`
+- `location.reload()`
+- `window.location.href`
+- `window.location.replace()`
+- `window.location.assign()`
+- `history.go(0)`
+- Infinite redirects
+- Recursive navigation
+- Automatic page refresh mechanisms
+
+### Browser Lifecycle Events
+
+- `pageshow`
+- `pagehide`
+- `visibilitychange`
+- `beforeunload`
+- `DOMContentLoaded`
+- `window.onload`
+- Safari back-forward cache (BFCache)
+- Duplicate event listener registration
+
+### JavaScript Compatibility
+
+- Unsupported JavaScript APIs
+- Safari WebKit-specific behavior
+- Browser user-agent detection
+- JavaScript syntax compatibility
+- Polyfill requirements
+- jQuery compatibility
+- Third-party library compatibility
+- JavaScript initialization race conditions
+
+### Browser Storage
+
+- `localStorage`
+- `sessionStorage`
+- IndexedDB
+- Storage access exceptions
+- Safari privacy restrictions
+- Missing exception handling
+
+### Error Handling
+
+- Unhandled Promise rejections
+- Global AJAX error handlers
+- JavaScript exceptions
+- Failed third-party script loading
+- Automatic retry mechanisms
+- Error handlers triggering page reloads
+
+### Performance and Memory
+
+- JavaScript memory leaks
+- Infinite loops
+- Recursive function calls
+- Excessive DOM manipulation
+- Duplicate event listeners
+- Uncontrolled `setTimeout()` and `setInterval()`
+- `MutationObserver`
+- `ResizeObserver`
+- `IntersectionObserver`
+- `requestAnimationFrame()`
+- Safari WebKit content process crashes
+
+## 4. Third-Party Integration Isolation
+
+Identify all third-party JavaScript integrations, including WalkMe, analytics, tracking scripts and external libraries.
+
+Ensure that:
+
+- Optional third-party integrations do not block application initialization.
+- Third-party failures do not trigger page reloads.
+- Missing third-party objects are handled gracefully.
+- Failed script loading does not interrupt login functionality.
+- Third-party initialization does not create infinite retry loops.
+
+Provide a mechanism to isolate optional third-party integrations individually in DEV1 if required.
+
+## 5. JavaScript Diagnostics
+
+Introduce temporary, configurable JavaScript diagnostics to capture:
+
+- JavaScript errors
+- Unhandled Promise rejections
+- Failed script loading
+- Page navigation type
+- Page reload events
+- Browser lifecycle events
+- Duplicate initialization
+- Failed AJAX requests
+- Third-party initialization failures
+- Browser and operating system information
+
+Diagnostics must be configurable and must not expose passwords, authentication tokens, session IDs, customer information or other sensitive data.
+
+## 6. Root Cause Analysis
+
+For every identified issue, provide:
+
+- File path
+- Line number
+- Function name
+- Existing code
+- Root cause
+- Execution flow
+- Reason the issue occurs specifically in Safari
+- Impact assessment
+- Proposed code changes
+- Expected behavior after the fix
+- Potential regression risks
+
+Clearly distinguish confirmed issues from suspected issues.
+
+## 7. Implementation Constraints
+
+- Do not modify existing SSO authentication functionality.
+- Do not modify Spring Boot security configuration.
+- Do not modify GemFire session management.
+- Do not modify cookie configuration.
+- Do not modify existing backend APIs.
+- Do not disable Safari privacy protections as a permanent solution.
+- Do not introduce unnecessary dependencies.
+- Do not permanently remove WalkMe.
+- Preserve existing business functionality.
+- Follow enterprise security and coding standards.
+- Prefer minimal, maintainable and production-ready changes.
+- Use feature detection instead of browser-specific workarounds wherever possible.
+
+## 8. Cross-Browser Validation
+
+Ensure compatibility with:
+
+- Safari on iPhone – Normal Browsing
+- Safari on iPhone – Private Browsing
+- Safari on macOS
+- Chrome on iPhone
+- Chrome on desktop
+- Microsoft Edge
+- Firefox
+
+Validate both WalkMe-enabled and WalkMe-disabled scenarios.
+
+## 9. Expected Deliverables
+
+Provide:
+
+1. Complete JavaScript root cause analysis.
+2. Inventory of WalkMe integration points.
+3. Configurable WalkMe disablement implementation.
+4. List of impacted files.
+5. Before-and-after code changes.
+6. Safari compatibility fixes.
+7. JavaScript diagnostic implementation.
+8. Cross-browser testing checklist.
+9. Regression testing plan.
+10. Rollback strategy.
+11. Final technical recommendations.
+
+## 10. Execution Plan
+
+**Phase 1:** Analyze the entire codebase.
+
+**Phase 2:** Identify and temporarily disable WalkMe through a configurable feature flag in DEV1.
+
+**Phase 3:** Verify that no WalkMe-related scripts or network requests are initiated.
+
+**Phase 4:** Validate Safari behavior with WalkMe disabled.
+
+**Phase 5:** Investigate remaining JavaScript issues if the problem persists.
+
+**Phase 6:** Identify and implement the permanent fix after approval.
+
+**Phase 7:** Re-enable WalkMe and perform regression testing.
+
+**Phase 8:** Prepare production deployment and rollback documentation.
+
+## Important Instructions
+
+Proceed with the WalkMe disablement implementation in DEV1.
+
+For all other JavaScript changes, provide the root cause analysis and proposed solution first. Obtain my approval before implementing those changes.
+
+Do not assume WalkMe is the root cause without validation.
+
+Do not claim that Safari testing has passed unless it has actually been performed.
